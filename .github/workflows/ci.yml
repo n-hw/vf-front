@@ -1,0 +1,37 @@
+name: admin-ci
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'admin/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      checks: write
+      pull-requests: write
+
+    defaults:
+      run:
+        working-directory: admin
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: ./.github/actions/cache-npm
+        with:
+          cache-key-prefix: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm run lint

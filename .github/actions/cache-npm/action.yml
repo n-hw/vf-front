@@ -1,0 +1,18 @@
+name: 'Cache npm Dependencies'
+description: 'Cache npm dependencies for faster builds'
+
+inputs:
+  cache-key-prefix:
+    description: 'Cache key prefix'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Cache npm dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.npm
+        key: ${{ runner.os }}-${{ inputs.cache-key-prefix }}-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-${{ inputs.cache-key-prefix }}-
